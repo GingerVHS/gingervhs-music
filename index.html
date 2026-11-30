@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GingerVHS Music</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="page-bg" class="bg-home"></div>
+
+  <header>
+    <button id="home-btn" class="corner-home-btn" onclick="showView('home')">← Home</button>
+    <a href="index.html">
+      <img src="GingerVHS Music logo.png" alt="GingerVHS Music" class="site-logo">
+    </a>
+  </header>
+
+  <nav class="main-nav">
+    <button id="btn-songs" onclick="showView('songs')">All Songs</button>
+    <button id="btn-albums" onclick="showView('albums')">All Albums</button>
+  </nav>
+
+  <main id="main-container"></main>
+
+  <script>
+    let musicData = {};
+
+    function formatTime(totalSeconds) {
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+      if (hrs > 0) {
+        return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+      return `${mins}:${String(secs).padStart(2, '0')}`;
+    }
+
+    fetch('data.json')
+      .then(res => res.json())
+      .then(data => {
+        // Compute runtime-weighted scores for all albums
+        data.albums.forEach(album => {
+          const tracks = data.songs.filter(s => s.albumId === album.id);
+          if (tracks.length > 0) {
+            const totalDuration = tracks.reduce((sum, s) => sum + s.duration, 0);
+            const weightedSum = tracks.reduce((sum, s) => sum + (s.score * s.duration), 0);
+            album.totalDuration = totalDuration;
+            album.exactScore = weightedSum / totalDuration;
+            album.displayScore = Number(album.exactScore.toFixed(2));
+          } else {
+            album.totalDuration = 0;
+            album.exactScore = 0;
+            album.displayScore = 0;
+          }
+        });
+
+        musicData = data;
+
+        // Support direct links like index.html?tab=songs or index.html?tab=albums
+        const params = new URLSearchParams(window.location.search);
+        const initialTab = params.get('tab') || 'home';
+        showView(initialTab);
+      });
+
+    function showView(view) {
+      const container = document.getElementById('main-container');
+      const homeBtn = document.getElementById('home-btn');
+      const songsBtn = document.getElementById('btn-songs');
+      const albumsBtn = document.getElementById('btn-albums');
+      const pageBg = document.getElementById('page-bg');
+
+      container.innerHTML = '';
+
+      // Show the corner Home button ONLY when not on the homepage
+      homeBtn.style.display = view === 'home' ? 'none' : 'inline-block';
+
+      // Switch background hue based on the active view
+      pageBg.className = `bg-${view}`;
+
+      // Highlight the active ranking tab
+      songsBtn.classList.toggle('active-tab', view === 'songs');
+      albumsBtn.classList.toggle('active-tab', view === 'albums');
+
+      if (view === 'home') {
+        renderHome(container);
+      } else {
+        renderRanking(container, view);
+      }
+    }
+
+    function renderHome(container) {
+      const h = musicData.highlights;
+
+      // 1. Resolve Song of the Week (Ranked OR Custom Unranked)
+      const rankedSong = h.songOfTheWeek.id
+        ? musicData.songs.find(s => s.id === h.songOfTheWeek.id)
+        : null;
+
+      let sotwHtml = '';
+      if (rankedSong) {
+        const parentAlbum = musicData.albums.find(a => a.id === rankedSong.albumId);
+        const cover = parentAlbum && parentAlbum.cover ? parentAlbum.cover : '';
+        sotwHtml = `
+          ${cover ? `<img src="${cover}" alt="${rankedSong.title}" class="spotlight-cover">` : ''}
+          <h3><a href="review.html?type=songs&id=${rankedSong.id}">(${rankedSong.score.toFixed(1)}) ${rankedSong.title}</a></h3>
+          <p class="meta">${rankedSong.artist} • ${formatTime(rankedSong.duration)}</p>
+          <p class="excerpt">${rankedSong.review.slice(0, 120)}${rankedSong.review.length > 120 ? '...' : ''}</p>
+        `;
+      } else {
+        const c = h.songOfTheWeek.custom;
+        sotwHtml = `
+          ${c.cover ? `<img src="${c.cover}" alt="${c.title}" class="spotlight-cover">` : ''}
+          <h3>${c.title}</h3>
+          <p class="meta">${c.artist}${c.year ? ` (${c.year})` : ''} • Unranked Spotlight</p>
+          <p class="excerpt">${c.note}</p>
+        `;
+      }
+
+      // 2. Resolve Album of the Week (Ranked OR Custom Unranked)
+      const rankedAlbum = h.albumOfTheWeek.id
+        ? musicData.albums.find(a => a.id === h.albumOfTheWeek.id)
+        : null;
+
+      let aotwHtml = '';
+      if (rankedAlbum) {
+        aotwHtml = `
+          ${rankedAlbum.cover ? `<img src="${rankedAlbum.cover}" alt="${rankedAlbum.title}" class="spotlight-cover">` : ''}
+          <h3><a href="review.html?type=albums&id=${rankedAlbum.id}">(${rankedAlbum.displayScore.toFixed(2)}) ${rankedAlbum.title}</a></h3>
+          <p class="meta">${rankedAlbum.artist} (${rankedAlbum.year})</p>
+          <p class="excerpt">${rankedAlbum.review.slice(0, 120)}${rankedAlbum.review.length > 120 ? '...' : ''}</p>
+        `;
+      } else {
+        const c = h.albumOfTheWeek.custom;
+        aotwHtml = `
+          ${c.cover ? `<img src="${c.cover}" alt="${c.title}" class="spotlight-cover">` : ''}
+          <h3>${c.title}</h3>
+          <p class="meta">${c.artist}${c.year ? ` (${c.year})` : ''} • Unranked Spotlight</p>
+          <p class="excerpt">${c.note}</p>
+        `;
+      }
+
+      const recentAlbum = musicData.albums.find(a => a.id === h.mostRecentAlbumId);
+      const inProgress = h.currentlyReviewing;
+
+      container.innerHTML = `
+        <section class="home-grid">
+          <!-- Song of the Week -->
+          <div class="spotlight-card">
+            <span class="badge">Song of the Week</span>
+            ${sotwHtml}
+          </div>
+
+          <!-- Album of the Week -->
+          <div class="spotlight-card">
+            <span class="badge">Album of the Week</span>
+            ${aotwHtml}
+          </div>
+
+          <!-- Most Recent Album Ranked -->
+          <div class="spotlight-card">
+            <span class="badge">Most Recently Ranked</span>
+            ${recentAlbum.cover ? `<img src="${recentAlbum.cover}" alt="${recentAlbum.title}" class="spotlight-cover">` : ''}
+            <h3><a href="review.html?type=albums&id=${recentAlbum.id}">(${recentAlbum.displayScore.toFixed(2)}) ${recentAlbum.title}</a></h3>
+            <p class="meta">${recentAlbum.artist} (${recentAlbum.year}) • ${formatTime(recentAlbum.totalDuration)}</p>
+            <p class="excerpt">${recentAlbum.review.slice(0, 120)}${recentAlbum.review.length > 120 ? '...' : ''}</p>
+          </div>
+
+          <!-- Currently Reviewing (Not Yet on Site) -->
+          <div class="spotlight-card in-progress">
+            <span class="badge badge-wip">Currently Reviewing</span>
+            ${inProgress.cover ? `<img src="${inProgress.cover}" alt="${inProgress.title}" class="spotlight-cover">` : ''}
+            <h3>${inProgress.title}</h3>
+            <p class="meta">${inProgress.artist} (${inProgress.year}) • Coming Soon</p>
+            <p class="excerpt">${inProgress.note}</p>
+          </div>
+        </section>
+
+        <!-- Explore Full Rankings Section -->
+        <section class="explore-rankings">
+          <h2>Explore the Master Rankings</h2>
+          <div class="explore-buttons">
+            <button class="cta-btn" onclick="showView('songs')">
+              View All Ranked Songs (${musicData.songs.length}) →
+            </button>
+            <button class="cta-btn" onclick="showView('albums')">
+              View All Ranked Albums (${musicData.albums.length}) →
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderRanking(container, type) {
+      const sorted = [...musicData[type]].sort((a, b) => {
+        if (type === 'albums') {
+          if (b.displayScore !== a.displayScore) {
+            return b.displayScore - a.displayScore;
+          }
+          return b.totalDuration - a.totalDuration;
+        }
+        return b.score - a.score;
+      });
+
+      sorted.forEach((item, index) => {
+        const rank = index + 1;
+        const scoreText = type === 'albums' ? item.displayScore.toFixed(2) : item.score.toFixed(1);
+        const runtimeText = type === 'albums' ? ` • ${formatTime(item.totalDuration)}` : ` • ${formatTime(item.duration)}`;
+
+        const row = document.createElement('div');
+
+        if (type === 'albums') {
+          row.className = 'album-card';
+          const coverHtml = item.cover 
+            ? `<img src="${item.cover}" alt="${item.title} cover" class="album-cover">` 
+            : '';
+
+          row.innerHTML = `
+            <a href="review.html?type=albums&id=${item.id}" class="album-cover-link">
+              ${coverHtml}
+            </a>
+            <div class="rank-info">
+              <span class="rank">#${rank}</span>
+              <span class="score">(${scoreText})</span>
+              <a href="review.html?type=albums&id=${item.id}">
+                <strong>${item.title}</strong> — ${item.artist}
+              </a>
+              <span class="runtime">${runtimeText}</span>
+            </div>
+          `;
+        } else {
+          row.className = 'rank-row';
+          row.innerHTML = `
+            <span class="rank">#${rank}</span>
+            <span class="score">(${scoreText})</span>
+            <a href="review.html?type=songs&id=${item.id}">
+              <strong>${item.title}</strong> — ${item.artist}
+            </a>
+            <span class="runtime">${runtimeText}</span>
+          `;
+        }
+
+        container.appendChild(row);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  background-color: #121212;
+  color: #eaeaea;
+  line-height: 1.6;
+}
+
+header {
+  position: relative;
+  text-align: center;
+  padding-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+/* Solid Glowing Neon Purple Divider Bar */
+header::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin-top: 1.5rem;
+  background-color: #e879f9; /* Bright neon core */
+  border-radius: 999px;
+  box-shadow:
+    0 0 8px #d946ef,
+    0 0 18px #a855f7,
+    0 0 32px rgba(168, 85, 247, 0.75);
+}
+
+.site-logo {
+  max-width: 280px;
+  height: auto;
+  display: block;
+  margin: 0 auto 1rem auto;
+  filter:
+    drop-shadow(0 0 8px rgba(232, 121, 249, 0.55))
+    drop-shadow(0 0 18px rgba(168, 85, 247, 0.35));
+}
+
+button {
+  background-color: #252525;
+  color: #fff;
+  border: 1px solid #444;
+  padding: 0.5rem 1rem;
+  margin-right: 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #383838;
+}
+
+.rank-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #222;
+}
+
+.rank {
+  font-weight: bold;
+  color: #888;
+  min-width: 2.5rem;
+}
+
+.score {
+  font-family: monospace;
+  font-weight: bold;
+  color: #4ade80;
+}
+
+a {
+  color: #60a5fa;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.runtime, li span {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.review-body {
+  white-space: pre-line;
+  margin: 1.5rem 0;
+}
+
+/* Album Ranking Cards on index.html */
+.album-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.album-cover {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  margin-bottom: 0.85rem;
+  transition: transform 0.2s ease;
+}
+
+.album-cover:hover {
+  transform: scale(1.03);
+}
+
+/* Blurred Ambient Background on review.html */
+#bg-blur {
+  position: fixed;
+  inset: -40px; /* Expands past edges so blur doesn't show white borders */
+  background-size: cover;
+  background-position: center;
+  filter: blur(45px) brightness(0.32) saturate(1.4);
+  transform: scale(1.15);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Crisp Cover Thumbnail & Readable Panel on review.html */
+.review-panel {
+  background: rgba(18, 18, 18, 0.65);
+  backdrop-filter: blur(8px);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.review-cover {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  margin-bottom: 1rem;
+}
+
+/* Homepage 2x2 Spotlight Grid */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.spotlight-card {
+  background-color: #1a1a1a;
+  border: 1px solid #2e2e2e;
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spotlight-card.in-progress {
+  border-style: dashed;
+  border-color: #444;
+}
+
+.badge {
+  background-color: #2563eb;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.badge-wip {
+  background-color: #d97706;
+}
+
+.spotlight-cover {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+.spotlight-card h3 {
+  margin: 0.25rem 0;
+}
+
+.spotlight-card .meta {
+  color: #999;
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem 0;
+}
+
+.spotlight-card .excerpt {
+  color: #ccc;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Explore Full Rankings Banner */
+.explore-rankings {
+  background-color: #1a1a1a;
+  border: 1px solid #2e2e2e;
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.explore-rankings h2 {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+.explore-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cta-btn {
+  background-color: #2563eb;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+.cta-btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* Corner Home Button (hidden on homepage via JS) */
+.corner-home-btn {
+  position: fixed;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 100;
+  background-color: rgba(26, 26, 26, 0.9);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  border: 1px solid #3a3a3a;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.corner-home-btn:hover {
+  background-color: #333;
+  text-decoration: none;
+}
+
+/* Standalone Navigation Section with clear top/bottom separation */
+.main-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 1.75rem 0 2.25rem 0;
+  padding: 0.75rem 0;
+}
+
+.main-nav button {
+  padding: 0.65rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  margin-right: 0; /* Overrides earlier button margin so gap handles spacing evenly */
+}
+
+/* Highlight whichever ranking page you are currently viewing */
+.main-nav button.active-tab {
+  background-color: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+/* Full-Screen Fixed Stock Background on index.html */
+#page-bg {
+  position: fixed;
+  inset: 0;
+  background-image: url("Stock Screen.jpg");
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  pointer-events: none;
+  transition: filter 0.35s ease;
+}
+
+/* Original Red/Coral for Home */
+#page-bg.bg-home {
+  filter: hue-rotate(0deg) brightness(0.82);
+}
+
+/* Blue Hue Variant for All Songs */
+#page-bg.bg-songs {
+  filter: hue-rotate(215deg) brightness(0.82);
+}
+
+/* Green Hue Variant for All Albums */
+#page-bg.bg-albums {
+  filter: hue-rotate(115deg) brightness(0.82);
+}
+
+/* Keep ranking rows and album cards legible over the patterned background */
+.rank-row,
+.album-card {
+  background-color: rgba(18, 18, 18, 0.78);
+  backdrop-filter: blur(6px);
+  padding-left: 1rem;
+  padding-right: 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.spotlight-card,
+.explore-rankings {
+  background-color: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+/* =========================================
+   NEON VHS UI ACCENTS (UPDATED)
+   ========================================= */
+
+/* Section Headings (Clean Default) */
+h1, h2, h3 {
+  color: #ffffff;
+  text-shadow: none;
+}
+
+/* "Explore the Master Rankings" Heading (Glowing White) */
+.explore-rankings h2 {
+  color: #ffffff;
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.9),
+    0 0 18px rgba(255, 255, 255, 0.65),
+    0 0 28px rgba(255, 255, 255, 0.4);
+}
+
+/* Keep Song & Album Links inside headings clean and un-glowed */
+h3 a {
+  color: #60a5fa;
+  text-shadow: none;
+}
+
+/* Corner Home Button (Neon Red) */
+.corner-home-btn {
+  color: #fca5a5;
+  border-color: #ef4444;
+  text-shadow:
+    0 0 6px rgba(239, 68, 68, 0.85),
+    0 0 14px rgba(220, 38, 38, 0.55);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+  transition: all 0.2s ease;
+}
+
+.corner-home-btn:hover {
+  color: #ffffff;
+  border-color: #f87171;
+  text-shadow:
+    0 0 8px #ffffff,
+    0 0 16px #f87171,
+    0 0 26px #ef4444;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.65);
+}
+
+/* "All Songs" Toggle Button (Neon Blue) */
+#btn-songs {
+  color: #93c5fd;
+  border-color: #3b82f6;
+  text-shadow:
+    0 0 6px rgba(96, 165, 250, 0.85),
+    0 0 14px rgba(59, 130, 246, 0.55);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+  transition: all 0.2s ease;
+}
+
+#btn-songs:hover,
+#btn-songs.active-tab {
+  background-color: rgba(29, 78, 216, 0.45);
+  color: #ffffff;
+  border-color: #60a5fa;
+  text-shadow:
+    0 0 8px #ffffff,
+    0 0 16px #60a5fa,
+    0 0 26px #3b82f6;
+  box-shadow: 0 0 16px rgba(96, 165, 250, 0.65);
+}
+
+/* "All Albums" Toggle Button (Neon Green) */
+#btn-albums {
+  color: #86efac;
+  border-color: #22c55e;
+  text-shadow:
+    0 0 6px rgba(74, 222, 128, 0.85),
+    0 0 14px rgba(34, 197, 94, 0.55);
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+  transition: all 0.2s ease;
+}
+
+#btn-albums:hover,
+#btn-albums.active-tab {
+  background-color: rgba(21, 128, 61, 0.45);
+  color: #ffffff;
+  border-color: #4ade80;
+  text-shadow:
+    0 0 8px #ffffff,
+    0 0 16px #4ade80,
+    0 0 26px #22c55e;
+  box-shadow: 0 0 16px rgba(74, 222, 128, 0.65);
+}
+
+/* Rank Numbers (#1, #2, etc. - Neon Cyan) */
+.rank {
+  color: #67e8f9;
+  text-shadow:
+    0 0 6px rgba(34, 211, 238, 0.8),
+    0 0 14px rgba(6, 182, 212, 0.5);
+}
+
+/* Numeric Scores ((9.0), (8.32) - Neon Green) */
+.score {
+  color: #86efac;
+  text-shadow:
+    0 0 6px rgba(74, 222, 128, 0.85),
+    0 0 16px rgba(34, 197, 94, 0.55);
+}
+
+/* Runtime, Track Percentages & Metadata (Clean Non-Neon) */
+.runtime,
+li span,
+.spotlight-card .meta {
+  color: #9ca3af;
+  text-shadow: none;
+}
+
+/* Homepage Spotlight Badges */
+.badge {
+  background-color: rgba(37, 99, 235, 0.35);
+  border: 1px solid #60a5fa;
+  color: #dbeafe;
+  text-shadow:
+    0 0 6px #60a5fa,
+    0 0 14px #3b82f6;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.45);
+}
+
+.badge-wip {
+  background-color: rgba(217, 119, 6, 0.35);
+  border: 1px solid #fbbf24;
+  color: #fef3c7;
+  text-shadow:
+    0 0 6px #fbbf24,
+    0 0 14px #f59e0b;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+}
+
+/* =========================================
+   GLOWING NEON WHITE BOX BORDERS
+   ========================================= */
+
+.spotlight-card,
+.explore-rankings,
+.rank-row,
+.album-card,
+.review-panel {
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.5),
+    0 0 18px rgba(255, 255, 255, 0.22),
+    inset 0 0 8px rgba(255, 255, 255, 0.15);
+}
+
+/* Keep the dashed look for "Currently Reviewing" while giving it the white glow */
+.spotlight-card.in-progress {
+  border-style: dashed;
+  border-width: 2px;
+  border-color: rgba(255, 255, 255, 0.85);
+}

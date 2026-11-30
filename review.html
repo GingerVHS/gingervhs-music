@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Music Review</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Blurred Ambient Background Layer -->
+  <div id="bg-blur"></div>
+
+  <header>
+    <a href="index.html" class="corner-home-btn">← Home</a>
+    <a href="index.html">
+      <img src="GingerVHS Music logo.png" alt="GingerVHS Music" class="site-logo">
+    </a>
+  </header>
+
+  <main id="review-content" class="review-panel"></main>
+
+  <script>
+    function formatTime(totalSeconds) {
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+      if (hrs > 0) {
+        return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+      return `${mins}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function setBlurredBackground(coverUrl) {
+      if (!coverUrl) return;
+      const bg = document.getElementById('bg-blur');
+      bg.style.backgroundImage = `url("${coverUrl}")`;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get('type');
+    const id = params.get('id');
+
+    fetch('data.json')
+      .then(res => res.json())
+      .then(data => {
+        const item = data[type].find(entry => entry.id === id);
+        const container = document.getElementById('review-content');
+
+        if (!item) {
+          container.innerHTML = `<p>Review not found.</p>`;
+          return;
+        }
+
+        if (type === 'songs') {
+          const album = data.albums.find(a => a.id === item.albumId);
+          if (album && album.cover) {
+            setBlurredBackground(album.cover);
+          }
+
+          const albumHtml = album 
+            ? `<p>Album: <a href="review.html?type=albums&id=${album.id}">${album.title}</a></p>` 
+            : `<p>Single / Standalone Track</p>`;
+
+          const coverThumb = (album && album.cover)
+            ? `<img src="${album.cover}" alt="${album.title}" class="review-cover">`
+            : '';
+
+          container.innerHTML = `
+            ${coverThumb}
+            <h1>(${item.score.toFixed(1)}) ${item.title}</h1>
+            <h3>${item.artist} • ${formatTime(item.duration)}</h3>
+            ${albumHtml}
+            <hr>
+            <p class="review-body">${item.review}</p>
+          `;
+        } else if (type === 'albums') {
+          setBlurredBackground(item.cover);
+
+          const tracks = data.songs
+            .filter(s => s.albumId === item.id)
+            .sort((a, b) => b.score - a.score);
+
+          const totalDuration = tracks.reduce((sum, s) => sum + s.duration, 0);
+          const weightedScore = (
+            tracks.reduce((sum, s) => sum + (s.score * s.duration), 0) / totalDuration
+          ).toFixed(2);
+
+          const coverThumb = item.cover
+            ? `<img src="${item.cover}" alt="${item.title}" class="review-cover">`
+            : '';
+
+          const tracklistHtml = tracks.map(t => {
+            const pct = ((t.duration / totalDuration) * 100).toFixed(1);
+            return `
+              <li>
+                (${t.score.toFixed(1)}) 
+                <a href="review.html?type=songs&id=${t.id}">${t.title}</a>
+                <span> — ${formatTime(t.duration)} (${pct}% of album)</span>
+              </li>
+            `;
+          }).join('');
+
+          container.innerHTML = `
+            ${coverThumb}
+            <h1>(${weightedScore}) ${item.title}</h1>
+            <h3>${item.artist} (${item.year}) • Total Runtime: ${formatTime(totalDuration)}</h3>
+            <hr>
+            <p class="review-body">${item.review}</p>
+            <h3>Track Ranking</h3>
+            <ul>${tracklistHtml}</ul>
+          `;
+        }
+      });
+  </script>
+</body>
+</html>
