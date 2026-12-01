@@ -7,7 +7,7 @@
         "artist": "Camel",
         "albumTitle": "Breathless",
         "year": 1978,
-        "cover": "Breathless - Camel.jpg",
+        "cover": "Album Cover Art/Breathless - Camel.jpg",
         "note": "A great song made even better by the striking guitar solo in the second half of the track. It's truly a beauitiful track."
       }
     },
@@ -17,16 +17,16 @@
         "title": "The Division Bell",
         "artist": "Pink Floyd",
         "year": 1994,
-        "cover": "The Division Bell - Pink Floyd.jpg",
+        "cover": "Album Cover Art/The Division Bell - Pink Floyd.jpg",
         "note": "I recently picked this album up on vinyl and I've been listening to it quite a lot as a result. Poles Apart in particular has really grabbed me this time around."
       }
     },
-    "mostRecentAlbumId": "genesis-genesis",
+    "mostRecentAlbumId": "supertramp-brother-where-you-bound",
     "currentlyReviewing": {
-      "title": "Brother Where You Bound",
-      "artist": "Supertramp",
-      "year": 1985,
-      "cover": "Brother Where You Bound - Supertramp.png",
+      "title": "The Turn of a Friendly Card",
+      "artist": "The Alan Parsons Project",
+      "year": 1980,
+      "cover": "Album Cover Art/The Turn of a Friendly Card - The Alan Parsons Project.jpg",
       "note": "Currently listening through and scoring tracks — full review coming soon!"
     }
   },
@@ -36,28 +36,28 @@
       "title": "Genesis",
       "artist": "Genesis",
       "year": 1983,
-      "cover": "Genesis - Genesis.jpg",
+      "cover": "Album Cover Art/Genesis - Genesis.jpg",
       "review": "It's truly a marvel to see how consistent this album proves to be every time I go back and listen to it. The first side of the album is truly incredible in all that it accomplishes, from powerful singing to catchy tunes and wondrous storytelling. 'Home by the Sea' takes hold of such a unique feeling that I can't find much else of in this era of Genesis, reminding me strongly of the progressive epics of Genesis's past while staying to its newer sounds. The second side of the album isn't as masterful, but it certainly has its fair share of quality and effort. In an album this consistent, even a high 7 feels as if it sours the experience, despite 'Silver Rainbow' and 'It's Gonna Get Better' being respectable songs in a vacuum (or perhaps when placed in an album of a lower standing than this one). Then again, the second side does still have its own claims to catchiness and enjoyable lyrics, just in a different fashion than what came before. In an era where I feel Genesis was on a bit of a decline in musical quality and integrity, this album stands as a reminder of everything that I love about this era of the band."
+    },
+    {
+      "id": "supertramp-brother-where-you-bound",
+      "title": "Brother Where You Bound",
+      "artist": "Supertramp",
+      "year": 1985,
+      "cover": "Album Cover Art/Brother Where You Bound - Supertramp.png",
+      "review": "After the leave of Roger Hodgson, it was questionable if Supertramp should have continued at all. But rather quickly and thoroughly, this album proves that a Supertramp after '...Famous Last Words...' easily could have worked. As to why it didn't, that's left up more to the album that followed, but that's a story for another day. As for this album, while there are a couple of duds stuck in the middle of the first side, neither of them are that offensive and I find listening to them to be a rather painless experience. I can hardly think of hearing 'Still in Love' and 'No Inbetween' outside of the context of this album, but they're good enough songs in their own right. The other two songs on the first side, its opener and closer, do a much better job at setting the stage for the album's general disposition and thematic goals. It also helps that they're simply much better songs in general. They both have great hooks and a powerful feeling to them that feels rather unique to this album. And that power is carried directly into the album's shining star, 'Brother Where You Bound'. Being both an excellent song and a majority of the second side means that this song is one of the main reasons that this album scores as highly as it does, but by God does it deserve that kind of praise. If there's anything to take away from this album, the complete second side is a must-listen in my book (especially with the fitting conclusion that 'Ever Open Door' brings to it all). As much of a fluke as this album may have been given the lack of commercial success that the band had with every following album, this album has always appeared to me as one of Supertramp's finest, certainly worthy of being hoisted up alongside earlier entries in their discography."
     }
   ],
   "songs": [
     {
-      "id": "genesis-mama",
-      "title": "Mama",
-      "artist": "Genesis",
-      "albumId": "genesis-genesis",
-      "duration": 411,
-      "score": 8.5,
-      "review": "While it's perhaps a bit too long for its own good and it doesn't change all that much over its duration, it never drops the ball in it's instrumentation nor it's vocals. It delivers just enough of a twist at just the right times to keep intrigue high and not have the song present itself as all that boring. While the lyrics aren't terribly potent, Phil's vocals are the real highlight of this track, especially near the end, where he's able to bring a triumphant end to the track with what feels like his vocals alone. His course laugh is also quite the memorable touch, and fits oddly well with the song's tone."
-    },
-    {
-      "id": "genesis-thats-all",
-      "title": "That’s All",
-      "artist": "Genesis",
-      "albumId": "genesis-genesis",
-      "duration": 265,
-      "score": 8.7,
-      "review": "This is perhaps the most poppy tune off of the album, and one of it's most popular to boot. While it does mark a drastic change from the Genesis of yesteryear, putting catchiness and rhythm above experimentation and complexity, this track is an example of how Genesis was able to make a smooth transition into being that sort of band. It sticks out in my mind as a track born out of everything good that came out of this era of Genesis. My biggest issue with the track is just that there isn't much to it; it's a song that flows together as one continuous mass, which creates a great sound, but not a particularly special one. I just wish that it did a bit 'more', that's all."
+      "id": "supertramp-brother-where-you-bound",
+      "title": "Brother Where You Bound",
+      "artist": "Supertramp",
+      "albumId": "supertramp-brother-where-you-bound",
+      "duration": 990,
+      "score": 9.4,
+      "scoreOrder": 1,
+      "review": "Wow. Put simply, it's the best thing that Supertramp ever did post-'Breakfast in America'. Not only does it call back to the best progressive tracks of the band (mostly of Fool's Overture, but it also reminds me slightly of Try Again), but its flow and main chorus are enough to rival that of the band's most iconic works. It takes what was successful in the better tracks of the album's first side and infuses it all with the passion that Supertramp had in spades before the leave of Roger. The production value and messages sprinkled throughout its 16-minute run are more than enough to keep me attentive and engaged to everything this song is attempting to accomplish. I would also be remiss not to mention to work of David Gilmour on the guitar solos, to which it hardly shocked me when I learned he was the one behind them all. Though I must also give props to the guitar work of Scott Gorham (of Thin Lizzy) and Marty Walsh, as their portions don't sound to far off from Gilmour's mastery. The final bit of the song is easily my favorite part of it all, with everything the album has built up so well all culmintating in a couple minutes of absolute perfection to bring us to the end of all of the action. It's a song that truly deserves to be the title track; it perfectly sums up everyting that Supertramp was capable of at this album's release."
     },
     {
       "id": "genesis-home-by-the-sea",
@@ -66,16 +66,28 @@
       "albumId": "genesis-genesis",
       "duration": 308,
       "score": 9.0,
+      "scoreOrder": 1,
       "review": "Just about everything comes together in this track: the lyrics, the instruments, the vocals, and the general uniqueness of it all. I always appreciate a good story told with a catchy tune, and this track delivers quite perfectly on that front. I do feel that much of said story is frontloaded, with not much taking place in the second half outside of the consequences of what occured in the first, but it neverthess feels like it captures something very visceral and real. There is a sort of lull in the middle of the song that seperates the tension of it all, and I wish that there was a bit more connective tissue in that portion of the song, despite how small the portion is. The song is already excellent, but I feel that in order to have achieved something greater, it would have either had to have had a more eventful middle, or a more climactic end (and given that the ending of this song is meant to segue into 'Second Home by the Sea', that probably would have been a tad diifficult to pull off). Regardless, it's the best track on the album, and one of late Genesis' best tracks overall."
     },
     {
-      "id": "genesis-second-home-by-the-sea",
-      "title": "Second Home by the Sea",
+      "id": "genesis-thats-all",
+      "title": "That’s All",
       "artist": "Genesis",
       "albumId": "genesis-genesis",
-      "duration": 368,
-      "score": 8.0,
-      "review": "I've never been a huge fan of Genesis' instrumentals (which this track 'mostly' is), as I find the instrumentaion of Genesis to be better suited for transitions in important moments of their songs. This track does largely feel like an improvised doodad that's attached to Home by the Sea's rear end, with only a fragment remaining of what made that song so special... but I would be a fool to say that it was a poor improvisation. It goes on for longer than it should, but it's able to tie itself into a more mellowed out rendition of its brother's lyrics. The guitar making the transition into said lyrics is one of the highlights of the album, and does enough to make this a memorable track that I fittingly listen to after its (admittedly much better) precursor."
+      "duration": 265,
+      "score": 8.7,
+      "scoreOrder": 1,
+      "review": "This is perhaps the most poppy tune off of the album, and one of it's most popular to boot. While it does mark a drastic change from the Genesis of yesteryear, putting catchiness and rhythm above experimentation and complexity, this track is an example of how Genesis was able to make a smooth transition into being that sort of band. It sticks out in my mind as a track born out of everything good that came out of this era of Genesis. My biggest issue with the track is just that there isn't much to it; it's a song that flows together as one continuous mass, which creates a great sound, but not a particularly special one. I just wish that it did a bit 'more', that's all."
+    },
+    {
+      "id": "genesis-mama",
+      "title": "Mama",
+      "artist": "Genesis",
+      "albumId": "genesis-genesis",
+      "duration": 411,
+      "score": 8.5,
+      "scoreOrder": 1,
+      "review": "While it's perhaps a bit too long for its own good and it doesn't change all that much over its duration, it never drops the ball in it's instrumentation nor it's vocals. It delivers just enough of a twist at just the right times to keep intrigue high and not have the song present itself as all that boring. While the lyrics aren't terribly potent, Phil's vocals are the real highlight of this track, especially near the end, where he's able to bring a triumphant end to the track with what feels like his vocals alone. His course laugh is also quite the memorable touch, and fits oddly well with the song's tone."
     },
     {
       "id": "genesis-illegal-alien",
@@ -84,7 +96,28 @@
       "albumId": "genesis-genesis",
       "duration": 316,
       "score": 8.5,
+      "scoreOrder": 2,
       "review": "This is by no means a beatiful song, or even one that has much of a point to it, but it is, for all intents and purposes, very fun. The lyrics are awfully tounge-in-cheek, and go along brialliantly with the odd bubbliness of what can sometimes feel like quite a bustling track. I feel like it's catchiness (or at least that of the chorus) is on par with That's All and other Genesis classics. I understand how some could take offense to the subject of immigration and whatnot, but I see it more as something that has stayed rather timeless about the lyrics, as it's something that has stayed a continuous problem in the world in the decades since the song's release. But I digress, because even in the face of the dour subject matter, the song is able to put such a comedic spin on it that I can't help but smile."
+    },
+    {
+      "id": "supertramp-ever-open-door",
+      "title": "Ever Open Door",
+      "artist": "Supertramp",
+      "albumId": "supertramp-brother-where-you-bound",
+      "duration": 186,
+      "score": 8.4,
+      "scoreOrder": 1,
+      "review": "After all of the chaos and elation that Brother Where You Bound provided, this song acts as the light at the end of the tunnel. In great contrast to that song (and the rest of the album for that matter), there is a sense of relief and triumph in this track, as if to say that despite all the hardships that we currently face or see, we'll likely be able to find some comfort at the end of it all through the connections we can strive to make with the people around us. It's not terribly complex or long, but it does find a profound meaning in its breif reflections. Though they easily have gone in a darker direction, I greatly appretiate that the band had enough foresight to see that there was indeed a future beyond the Cold War and all of the fear it imposed. But even if the future is dark and grey and we're unable to stop the world from spiraling out of our control, this song is a poignant reminder that we should nevertheless seek out the connection and love of others. With that sort of power at our hands, the future can only be as dull as we make it out to be."
+    },
+    {
+      "id": "supertramp-cannonball",
+      "title": "Cannonball",
+      "artist": "Supertramp",
+      "albumId": "supertramp-brother-where-you-bound",
+      "duration": 458,
+      "score": 8.4,
+      "scoreOrder": 2,
+      "review": "Being a solid continuance of the usual sounds of Supertramp, this track immediately proves the album to be in a fine spot even without Roger Hodgson. The song goes on a bit long for something so reliant on keeping a consistent groove, but it works fine in lieu of being a showcase for how Supertramp would move forward in this new era. And while the lyrics and vocals present in the song do the job, it's the swing-like and groovy melody that keeps life in a less-progressive track such as this. It's nothing special when stacked up against Supertramp's other hits, but I don't bat much an eye or ear when it's recalled to me that this was the most commercially successful track off of this album."
     },
     {
       "id": "genesis-taking-it-all-too-hard",
@@ -93,7 +126,18 @@
       "albumId": "genesis-genesis",
       "duration": 239,
       "score": 8.4,
+      "scoreOrder": 3,
       "review": "This is probably the most 'guilty pleasure' track on the album, as in it's nature, it doesn't have much that would inherently make it stand out. But the chorus hits me in such a profound way that I can hardly put my feelings into words. The rest of the song is able to keep a good pace and tune outside of that, which is all that I would really want from a song of this nature. It's a very modest track that doesn't try to be anything more than what it is, but I have a great appretiation for that very fact. It almost reminds me of how I feel about Supertramp's 'Casual Conversations', a song with such a wide difference in how much musical prowess it holds to how much praise it nonetheless recieves from me."
+    },
+    {
+      "id": "supertramp-better-days",
+      "title": "Better Days",
+      "artist": "Supertramp",
+      "albumId": "supertramp-brother-where-you-bound",
+      "duration": 375,
+      "score": 8.3,
+      "scoreOrder": 1,
+      "review": "This song has such a great amount of weight behind its vocals, guitar, drums, and even the flute! However, I think that this power wavers a bit when the saxophone (oddly enough, this is the one track in the album made slightly worse by its sax) and the voices of Reagan and Bush usher in the end of this side of the album. It is an interesting touch, but for such a bombastic song, I likely would have preferred a stronger ending than what we got. The first two-thirds of the tune are enough for me to call it a great track, but when the final chorus passes and the song meanders on for another minute or two, I believe I can justify to myself that it doesn't go much beyond that."
     },
     {
       "id": "genesis-just-a-job-to-do",
@@ -102,16 +146,18 @@
       "albumId": "genesis-genesis",
       "duration": 288,
       "score": 8.2,
+      "scoreOrder": 1,
       "review": "The chorus and bridge do a lot of heavy lifting to keep this song as memorable as it is, not that the rest of the song is of poor quality, but those two aspects are what elevate this song to its great status. Even after years of not having listened to this song, the chorus instantly brought me back in with its power and the bridge acted as an incredible way of keeping the flow from breaking and the song from becoming stale. The other sections of the song do their 'job', so to speak, but they noticeably never match the heights of the rest of the song, and as a result, keep this song from being seen as a real highlight of an already great album."
     },
     {
-      "id": "genesis-silver-rainbow",
-      "title": "Silver Rainbow",
+      "id": "genesis-second-home-by-the-sea",
+      "title": "Second Home by the Sea",
       "artist": "Genesis",
       "albumId": "genesis-genesis",
-      "duration": 271,
-      "score": 7.8,
-      "review": "I've come to like this song much more than I initially did, largely because the chorus grew on me to such a degree, but it nevertheless doesn't do much. It feels like it could have gone with another section to spice up the flow of the song and make it more than just a couple of lyrics followed by a chorus. The one exception to this is the beginning of the song, which brings in peculiar and fantastical instruments and vocals to build up the introduction of the so-called 'Silver Rainbow'. It's by far the best part of the song, and I wished that at least some part of what followed had the same creative fiber. As it stands, it's the worst song on the album, but it doesn't even fall particularly low from a score perspective, which goes to show how commendable Genesis's self-titled work really is."
+      "duration": 368,
+      "score": 8.0,
+      "scoreOrder": 1,
+      "review": "I've never been a huge fan of Genesis' instrumentals (which this track 'mostly' is), as I find the instrumentaion of Genesis to be better suited for transitions in important moments of their songs. This track does largely feel like an improvised doodad that's attached to Home by the Sea's rear end, with only a fragment remaining of what made that song so special... but I would be a fool to say that it was a poor improvisation. It goes on for longer than it should, but it's able to tie itself into a more mellowed out rendition of its brother's lyrics. The guitar making the transition into said lyrics is one of the highlights of the album, and does enough to make this a memorable track that I fittingly listen to after its (admittedly much better) precursor."
     },
     {
       "id": "genesis-its-gonna-get-better",
@@ -119,8 +165,39 @@
       "artist": "Genesis",
       "albumId": "genesis-genesis",
       "duration": 315,
-      "score": 7.9,
-      "review": "The lack of a hard-hitting chorus in the first half of the song, while good for the health of the second half, ultimately hurts the song as a whole. It also doesn't help that the 'It's Gonna Get Better' schtick doesn't last all that long and could have easily stood as a repeating chorus within the song. It never falls to a quality that is below desirable, but it never reaches any heights that propel it to true greatness either. It calls back to what I felt about 'Taking It All Too Hard', but this time around, I don't feel the strength of the lyrics to such a point. It's a very good song, and a great capper to the album, but it almost stands as a dissapointment given the sheer amount of quality showcased beforehand. Nevertheless, I would still say that is only 'almost a disappoinment', because it really is a good song, just one that's surrounded by the peak of what the band was producing in this era."
+      "score": 7.8,
+      "scoreOrder": 1,
+      "review": "The lack of a hard-hitting chorus in the first half of the song, while good for the health of the second half, ultimately hurts the song as a whole. It also doesn't help that the 'If It's Gonna Get Better' schtick doesn't last all that long and could have easily stood as a repeating chorus within the song. It never falls to a quality that is below desirable, but it never reaches any heights that propel it to true greatness either. It calls back to what I felt about 'Taking It All Too Hard', but this time around, I don't feel the strength of the lyrics to such a point. It's a very good song, and a great capper to the album, but it almost stands as a dissapointment given the sheer amount of quality showcased beforehand. Nevertheless, I would still say that is only 'almost a disappoinment', because it really is a good song, just one that's surrounded by the peak of what the band was producing in this era."
+    },
+    {
+      "id": "supertramp-still-in-love",
+      "title": "Still in Love",
+      "artist": "Supertramp",
+      "albumId": "supertramp-brother-where-you-bound",
+      "duration": 276,
+      "score": 7.7,
+      "scoreOrder": 1,
+      "review": "Not a terribly memorable tune outside of its rather short chorus. I enjoy the saxophone's presence throughout the track, doing its best to inject life into a fairly standard 'Supertramp-esque' tune, but the song isn't transformative or catchy enough to make it any further than being a well-produced song that's fun in the moment but only serves to fill time between the album's better tracks."
+    },
+    {
+      "id": "genesis-silver-rainbow",
+      "title": "Silver Rainbow",
+      "artist": "Genesis",
+      "albumId": "genesis-genesis",
+      "duration": 271,
+      "score": 7.7,
+      "scoreOrder": 2,
+      "review": "I've come to like this song much more than I initially did, largely because the chorus grew on me to such a degree, but it nevertheless doesn't do much. It feels like it could have gone with another section to spice up the flow of the song and make it more than just a couple of lyrics followed by a chorus. The one exception to this is the beginning of the song, which brings in peculiar and fantastical instruments and vocals to build up the introduction of the so-called 'Silver Rainbow'. It's by far the best part of the song, and I wished that at least some part of what followed had the same creative fiber. As it stands, it's the worst song on the album, but it doesn't even fall particularly low from a score perspective, which goes to show how commendable Genesis's self-titled work really is."
+    },
+    {
+      "id": "supertramp-no-inbetween",
+      "title": "No Inbetween",
+      "artist": "Supertramp",
+      "albumId": "supertramp-brother-where-you-bound",
+      "duration": 276,
+      "score": 7.3,
+      "scoreOrder": 4,
+      "review": "A decent song, but one that doesn't have much of a melody outside of a keyboard that feels like it has to carry a song that's solely driven by the lyrics. The song gets better as more backing instruments (plus a beatiful saxophone solo) are introduced near the end, but it's 'too little, too late' in my opinion. The song falls back into being a bore right at the end anyways (I'm all for bookends, but not when the song is so short and the main melody is so plain). It's well done and all, but on an album with some incredible power pieces, having such a laid-back and skippable song such as this makes it stick out like a sore thumb."
     }
   ]
 }

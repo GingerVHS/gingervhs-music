@@ -12,7 +12,7 @@
   <header>
     <a href="index.html" class="corner-home-btn">← Home</a>
     <a href="index.html">
-      <img src="GingerVHS Music logo.png" alt="GingerVHS Music" class="site-logo">
+      <img src="Original Assets/GingerVHS Music logo.png" alt="GingerVHS Music" class="site-logo">
     </a>
   </header>
 
@@ -27,6 +27,15 @@
         return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
       }
       return `${mins}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function compareSongs(a, b) {
+      if (b.score !== a.score) {
+        return b.score - a.score;
+      }
+      const orderA = typeof a.scoreOrder === 'number' ? a.scoreOrder : Number.MAX_SAFE_INTEGER;
+      const orderB = typeof b.scoreOrder === 'number' ? b.scoreOrder : Number.MAX_SAFE_INTEGER;
+      return orderA - orderB;
     }
 
     function setBlurredBackground(coverUrl) {
@@ -77,7 +86,7 @@
 
           const tracks = data.songs
             .filter(s => s.albumId === item.id)
-            .sort((a, b) => b.score - a.score);
+            .sort(compareSongs);
 
           const totalDuration = tracks.reduce((sum, s) => sum + s.duration, 0);
           const weightedScore = (

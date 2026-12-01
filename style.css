@@ -270,13 +270,51 @@ a:hover {
   text-decoration: none;
 }
 
-/* Standalone Navigation Section with clear top/bottom separation */
+/* Standalone Navigation Section with Search Bar above Toggle Buttons */
 .main-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.75rem 0 2.25rem 0;
+  padding: 0.75rem 0;
+}
+
+.search-wrapper {
+  width: 100%;
+  max-width: 420px;
+}
+
+#search-input {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  border: 1px solid #e879f9;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  outline: none;
+  box-shadow: 0 0 10px rgba(217, 70, 239, 0.3);
+  transition: all 0.2s ease;
+}
+
+#search-input::placeholder {
+  color: #9ca3af;
+}
+
+#search-input:focus {
+  border-color: #f0abfc;
+  box-shadow:
+    0 0 10px rgba(232, 121, 249, 0.65),
+    0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+.nav-buttons {
   display: flex;
   justify-content: center;
   gap: 1.25rem;
-  margin: 1.75rem 0 2.25rem 0;
-  padding: 0.75rem 0;
 }
 
 .main-nav button {
@@ -294,11 +332,25 @@ a:hover {
   color: #ffffff;
 }
 
+/* Search Results Empty State */
+.no-results {
+  background-color: rgba(18, 18, 18, 0.78);
+  backdrop-filter: blur(6px);
+  padding: 1.25rem;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.5),
+    0 0 18px rgba(255, 255, 255, 0.22);
+  color: #d1d5db;
+  text-align: center;
+}
+
 /* Full-Screen Fixed Stock Background on index.html */
 #page-bg {
   position: fixed;
   inset: 0;
-  background-image: url("Stock Screen.jpg");
+  background-image: url("Original Assets/Stock Screen.jpg");
   background-size: cover;
   background-position: center;
   z-index: -1;

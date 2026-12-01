@@ -11,19 +11,31 @@
   <header>
     <button id="home-btn" class="corner-home-btn" onclick="showView('home')">← Home</button>
     <a href="index.html">
-      <img src="GingerVHS Music logo.png" alt="GingerVHS Music" class="site-logo">
+      <img src="Original Assets/GingerVHS Music logo.png" alt="GingerVHS Music" class="site-logo">
     </a>
   </header>
 
   <nav class="main-nav">
-    <button id="btn-songs" onclick="showView('songs')">All Songs</button>
-    <button id="btn-albums" onclick="showView('albums')">All Albums</button>
+    <div class="search-wrapper">
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Search band, album, or song..."
+        aria-label="Search band, album, or song"
+        oninput="handleSearch(this.value)"
+      >
+    </div>
+    <div class="nav-buttons">
+      <button id="btn-songs" onclick="showView('songs')">All Songs</button>
+      <button id="btn-albums" onclick="showView('albums')">All Albums</button>
+    </div>
   </nav>
 
   <main id="main-container"></main>
 
   <script>
     let musicData = {};
+    let currentView = 'home';
 
     function formatTime(totalSeconds) {
       const hrs = Math.floor(totalSeconds / 3600);
@@ -33,6 +45,16 @@
         return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
       }
       return `${mins}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // Sort helper: compares score descending, then scoreOrder ascending for ties
+    function compareSongs(a, b) {
+      if (b.score !== a.score) {
+        return b.score - a.score;
+      }
+      const orderA = typeof a.scoreOrder === 'number' ? a.scoreOrder : Number.MAX_SAFE_INTEGER;
+      const orderB = typeof b.scoreOrder === 'number' ? b.scoreOrder : Number.MAX_SAFE_INTEGER;
+      return orderA - orderB;
     }
 
     fetch('data.json')
@@ -63,11 +85,18 @@
       });
 
     function showView(view) {
+      currentView = view;
       const container = document.getElementById('main-container');
       const homeBtn = document.getElementById('home-btn');
       const songsBtn = document.getElementById('btn-songs');
       const albumsBtn = document.getElementById('btn-albums');
       const pageBg = document.getElementById('page-bg');
+      const searchInput = document.getElementById('search-input');
+
+      // Clear active search query when switching views
+      if (searchInput && searchInput.value) {
+        searchInput.value = '';
+      }
 
       container.innerHTML = '';
 
@@ -86,6 +115,105 @@
       } else {
         renderRanking(container, view);
       }
+    }
+
+    function handleSearch(rawQuery) {
+      const query = rawQuery.trim().toLowerCase();
+      const container = document.getElementById('main-container');
+      const homeBtn = document.getElementById('home-btn');
+      const songsBtn = document.getElementById('btn-songs');
+      const albumsBtn = document.getElementById('btn-albums');
+
+      // If search box is cleared, restore the active tab/home view
+      if (!query) {
+        showView(currentView);
+        return;
+      }
+
+      homeBtn.style.display = 'inline-block';
+      songsBtn.classList.remove('active-tab');
+      albumsBtn.classList.remove('active-tab');
+
+      // Pre-compute overall ranks so search results show each item's exact ranking position
+      const rankedAlbums = [...musicData.albums].sort((a, b) => {
+        if (b.displayScore !== a.displayScore) return b.displayScore - a.displayScore;
+        return b.totalDuration - a.totalDuration;
+      });
+      const rankedSongs = [...musicData.songs].sort(compareSongs);
+
+      const matchedAlbums = rankedAlbums
+        .map((album, idx) => ({ ...album, rank: idx + 1 }))
+        .filter(album =>
+          album.title.toLowerCase().includes(query) ||
+          album.artist.toLowerCase().includes(query)
+        );
+
+      const matchedSongs = rankedSongs
+        .map((song, idx) => ({ ...song, rank: idx + 1 }))
+        .filter(song => {
+          const parentAlbum = musicData.albums.find(a => a.id === song.albumId);
+          const albumTitle = parentAlbum ? parentAlbum.title.toLowerCase() : '';
+          return (
+            song.title.toLowerCase().includes(query) ||
+            song.artist.toLowerCase().includes(query) ||
+            albumTitle.includes(query)
+          );
+        });
+
+      if (matchedAlbums.length === 0 && matchedSongs.length === 0) {
+        container.innerHTML = `
+          <section class="search-results">
+            <h2>Search Results for "${rawQuery}"</h2>
+            <p class="no-results">No ranked bands, albums, or songs matched your search.</p>
+          </section>
+        `;
+        return;
+      }
+
+      let html = `<section class="search-results"><h2>Search Results for "${rawQuery}"</h2>`;
+
+      if (matchedAlbums.length > 0) {
+        html += `<h3>Albums (${matchedAlbums.length})</h3>`;
+        matchedAlbums.forEach(item => {
+          const coverHtml = item.cover
+            ? `<img src="${item.cover}" alt="${item.title} cover" class="album-cover">`
+            : '';
+          html += `
+            <div class="album-card">
+              <a href="review.html?type=albums&id=${item.id}" class="album-cover-link">
+                ${coverHtml}
+              </a>
+              <div class="rank-info">
+                <span class="rank">#${item.rank}</span>
+                <span class="score">(${item.displayScore.toFixed(2)})</span>
+                <a href="review.html?type=albums&id=${item.id}">
+                  <strong>${item.title}</strong> — ${item.artist}
+                </a>
+                <span class="runtime"> • ${formatTime(item.totalDuration)}</span>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      if (matchedSongs.length > 0) {
+        html += `<h3>Songs (${matchedSongs.length})</h3>`;
+        matchedSongs.forEach(item => {
+          html += `
+            <div class="rank-row">
+              <span class="rank">#${item.rank}</span>
+              <span class="score">(${item.score.toFixed(1)})</span>
+              <a href="review.html?type=songs&id=${item.id}">
+                <strong>${item.title}</strong> — ${item.artist}
+              </a>
+              <span class="runtime"> • ${formatTime(item.duration)}</span>
+            </div>
+          `;
+        });
+      }
+
+      html += `</section>`;
+      container.innerHTML = html;
     }
 
     function renderHome(container) {
@@ -198,7 +326,7 @@
           }
           return b.totalDuration - a.totalDuration;
         }
-        return b.score - a.score;
+        return compareSongs(a, b);
       });
 
       sorted.forEach((item, index) => {
