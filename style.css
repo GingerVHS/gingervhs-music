@@ -549,3 +549,100 @@ li span,
   border-width: 2px;
   border-color: rgba(255, 255, 255, 0.85);
 }
+
+/* Ensure padding stays inside max-width on smaller screens */
+body {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE ADJUSTMENTS
+   ========================================= */
+@media (max-width: 600px) {
+  body {
+    padding: 1.25rem 0.85rem;
+  }
+
+  header {
+    padding-top: 2.25rem; /* Leaves room so the corner Home button never crowds the logo */
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .site-logo {
+    max-width: 210px;
+  }
+
+  .corner-home-btn {
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .main-nav {
+    margin: 1.25rem 0 1.75rem 0;
+    gap: 0.85rem;
+  }
+
+  .search-wrapper {
+    max-width: 100%;
+  }
+
+  #search-input {
+    font-size: 16px; /* Prevents iOS Safari from auto-zooming when focusing the input */
+    padding: 0.65rem 0.9rem;
+  }
+
+  .nav-buttons {
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .main-nav button {
+    flex: 1;
+    padding: 0.7rem 0.85rem;
+    font-size: 0.95rem;
+  }
+
+  .home-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .spotlight-card,
+  .explore-rankings,
+  .review-panel {
+    padding: 1.25rem;
+  }
+
+  .spotlight-cover,
+  .review-cover {
+    width: 140px;
+    height: 140px;
+  }
+
+  .album-cover {
+    width: 160px;
+    height: 160px;
+  }
+
+  .rank-row {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+    padding: 0.75rem 0.85rem;
+  }
+
+  .rank {
+    min-width: 2rem;
+  }
+
+  .explore-buttons {
+    flex-direction: column;
+  }
+
+  .cta-btn {
+    width: 100%;
+  }
+}
