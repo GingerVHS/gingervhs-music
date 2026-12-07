@@ -3,22 +3,22 @@
     "songOfTheWeek": {
       "id": null,
       "custom": {
-        "title": "Summer Lightning",
-        "artist": "Camel",
+        "title": "Tarkus",
+        "artist": "Emerson, Lake & Palmer",
         "albumTitle": "Breathless",
-        "year": 1978,
-        "cover": "Album Cover Art/Breathless - Camel.jpg",
-        "note": "A great song made even better by the striking guitar solo in the second half of the track. It's truly a beauitiful track."
+        "year": 1971,
+        "cover": "Album Cover Art/Tarkus - Emerson, Lake & Palmer.jpg",
+        "note": "A marvelous track that radically transforms over its side-long run. It's probably the first thing I think of when it comes to ELP."
       }
     },
     "albumOfTheWeek": {
       "id": null,
       "custom": {
-        "title": "The Division Bell",
-        "artist": "Pink Floyd",
-        "year": 1994,
-        "cover": "Album Cover Art/The Division Bell - Pink Floyd.jpg",
-        "note": "I recently picked this album up on vinyl and I've been listening to it quite a lot as a result. Poles Apart in particular has really grabbed me this time around."
+        "title": "Long Live Rock 'n' Roll",
+        "artist": "Rainbow",
+        "year": 1978,
+        "cover": "Album Cover Art/Long Live Rock 'n' Roll - Rainbow.jpg",
+        "note": "In my opinion, this is probably Rainbow's most consistent work, with not many low points digging into the experience at all."
       }
     },
     "mostRecentAlbumId": "supertramp-brother-where-you-bound",
