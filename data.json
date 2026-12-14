@@ -3,22 +3,22 @@
     "songOfTheWeek": {
       "id": null,
       "custom": {
-        "title": "Tarkus",
-        "artist": "Emerson, Lake & Palmer",
-        "albumTitle": "Breathless",
-        "year": 1971,
-        "cover": "Album Cover Art/Tarkus - Emerson, Lake & Palmer.jpg",
-        "note": "A marvelous track that radically transforms over its side-long run. It's probably the first thing I think of when it comes to ELP."
+        "title": "Haven't We Been Here Before?",
+        "artist": "Styx",
+        "albumTitle": "Kilroy Was Here",
+        "year": 1983,
+        "cover": "Album Cover Art/Kilroy Was Here - Styx.jpg",
+        "note": "Easily the most notable thing about the song is the harmony of Shaw and DeYoung. I don't think it has all too much outside of that, but it's a sound that I wish Styx had brought to the table more often. It really is quite beautiful."
       }
     },
     "albumOfTheWeek": {
       "id": null,
       "custom": {
-        "title": "Long Live Rock 'n' Roll",
-        "artist": "Rainbow",
-        "year": 1978,
-        "cover": "Album Cover Art/Long Live Rock 'n' Roll - Rainbow.jpg",
-        "note": "In my opinion, this is probably Rainbow's most consistent work, with not many low points digging into the experience at all."
+        "title": "Nursery Cryme",
+        "artist": "Genesis",
+        "year": 1971,
+        "cover": "Album Cover Art/Nursery Cryme - Genesis.jpg",
+        "note": "From top to bottom, this album delivers precisely what I would want from a Genesis album of its kind. Though I find it to be overshadowed by its much more appreciated successors, this album is certainly one that deserves some share of praise for keeping the quality of Genesis' discography quite consistent."
       }
     },
     "mostRecentAlbumId": "supertramp-brother-where-you-bound",
